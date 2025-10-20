@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Quiz – Les Hébos sexuels</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: #f2f2f2;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  .quiz-container {
+    max-width: 700px;
+    margin: auto;
+    background: #1c1c1c;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #ff0066;
+  }
+  button {
+    background-color: #ff0066;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button:hover { background-color: #e6005a; }
+  .question { font-size: 18px; margin: 20px 0; }
+  .answers button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    text-align: left;
+    padding-left: 20px;
+  }
+  #result { font-size: 20px; margin-top: 25px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th, td {
+    border-bottom: 1px solid #333;
+    padding: 6px;
+  }
+  th { background-color: #222; }
+  .match { background-color: #1a4d1a; color: #aaffaa; }
+  .diff { background-color: #4d1a1a; color: #ffaaaa; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h1>🔥 Quiz – Les Hébos sexuels</h1>
+  <p>(Version pour 2 personnes)</p>
+
+  <div id="intro">
+    <p>Choisis ton rôle pour commencer :</p>
+    <button onclick="startQuiz('A')">Je suis la Personne A</button>
+    <button onclick="startQuiz('B')">Je suis la Personne B</button>
+  </div>
+
+  <div id="quiz" style="display:none;">
+    <div id="question" class="question"></div>
+    <div id="answers" class="answers"></div>
+  </div>
+
+  <div id="result" style="display:none;"></div>
+</div>
+
+<script>
+const questions = [
+  "Quand ton désir monte, tu préfères :",
+  "Le lieu qui t’excite le plus :",
+  "Tu découvres que ton/ta partenaire a un fantasme étrange :",
+  "Tu préfères :",
+  "La nudité pour toi, c’est :",
+  "Si tu pouvais enregistrer une seule nuit pour la revoir :",
+  "Quand tu séduis, tu :",
+  "Tu préfères explorer :",
+  "Le bruit du désir :",
+  "Le regard pendant l’acte :",
+  "Le matin après :",
+  "Tes fantasmes, tu :",
+  "Si ton/ta partenaire te fait un massage, qu’est-ce que tu désires le plus réellement :",
+  "Ton rapport à la dominance :",
+  "La voix qui t’excite le plus :",
+  "Tu préfères que ce soit :",
+  "Le vêtement le plus érotique selon toi :",
+  "Quelles sont les chances que tu le fasses le premier soir :",
+  "Si ton/ta partenaire veut tester quelque chose de nouveau :",
+  "La lumière pendant :",
+  "Ton signe de passion :",
+  "Pour toi, bien frencher c’est :",
+  "Si quelqu’un t’observe :",
+  "Le mot “interdit” t’évoque :",
+  "Pour toi, le sexe parfait c’est :"
+];
+
+const answers = [
+  ["A) Prendre le contrôle","B) Te laisser guider","C) Que ça devienne un vrai duel"],
+  ["A) Un endroit public risqué","B) Ton lit, mais avec ambiance","C) Un lieu totalement inattendu"],
+  ["A) Tu veux tout savoir","B) Tu veux l’essayer","C) Tu fais semblant d’être choqué… mais t’adores ça"],
+  ["A) Les longues préliminaires lentes","B) Les sessions brèves mais intenses","C) Une alternance des deux"],
+  ["A) Une libération","B) Un outil de séduction","C) Une arme de domination"],
+  ["A) Celle où tout était parfait","B) Celle où tu t’es lâché sans penser","C) Celle qui t’a laissé des marques"],
+  ["A) Joues avec les mots","B) Utilises le regard","C) Laisses ton silence faire le travail"],
+  ["A) Le plaisir mental","B) Le plaisir physique","C) Le mélange des deux"],
+  ["A) Un souffle","B) Un cri","C) Un silence lourd"],
+  ["A) Tu l’évites","B) Tu le cherches","C) Tu le provoques"],
+  ["A) Café et câlins","B) Silence satisfait","C) Round 2"],
+  ["A) Les gardes pour toi","B) Les partages subtilement","C) Les proposes sans détour"],
+  ["A) Qu’il/elle continue sans arrière-pensée","B) Que ça dérape lentement","C) Que ça parte en feu dès la première minute"],
+  ["A) Curieux","B) Expérimenté","C) Polyvalent"],
+  ["A) Grave et lente","B) Chuchotée","C) Naturelle mais assumée"],
+  ["A) Sauvage","B) Contrôlé","C) Imprévisible"],
+  ["A) Rien","B) Ce qu’on enlève lentement","C) Ce qu’on garde exprès"],
+  ["A) Aucune","B) Si la connexion est là, pourquoi pas","C) Clairement oui"],
+  ["A) Tu poses des questions","B) Tu dis “montre-moi”","C) Tu réponds “vas-y fort”"],
+  ["A) Éteinte","B) Douce","C) Pleine face, j’assume"],
+  ["A) Tes mains","B) Ton regard","C) Ton rythme"],
+  ["A) Essentiel, c’est là que tout commence","B) Secondaire, mais agréable","C) Pas si important, l’alchimie est ailleurs"],
+  ["A) Tu figes","B) Tu joues avec","C) Tu t’exhibes"],
+  ["A) Excitation","B) Danger","C) Curiosité"],
+  ["A) Quand le corps oublie la tête","B) Quand tout est dit sans mot","C) Quand le temps s’arrête"]
+];
+
+let currentQuestion = 0;
+let currentRole = null;
+let answersA = [];
+let answersB = [];
+
+function startQuiz(role) {
+  currentRole = role;
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  document.getElementById("question").innerText = `${currentQuestion+1}. ${questions[currentQuestion]}`;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  answers[currentQuestion].forEach((ans, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = () => selectAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(choice) {
+  if (currentRole === "A") answersA[currentQuestion] = choice;
+  else answersB[currentQuestion] = choice;
+  currentQuestion++;
+  if (currentQuestion < questions.length) showQuestion();
+  else finishQuiz();
+}
+
+function finishQuiz() {
+  document.getElementById("quiz").style.display = "none";
+  const resultDiv = document.getElementById("result");
+  const params = new URLSearchParams(window.location.search);
+
+  if (currentRole === "A") {
+    const link = `${window.location.href.split('?')[0]}?a=${btoa(JSON.stringify(answersA))}`;
+    resultDiv.innerHTML = `<p>Partage ce lien à la Personne B 👇</p>
+    <textarea style="width:100%;height:60px;">${link}</textarea>`;
+  } else if (params.has("a")) {
+    const answersAData = JSON.parse(atob(params.get("a")));
+    const score = calculateCompatibility(answersAData, answersB);
+    const comparaison = showComparison(answersAData, answersB);
+    const backLink = `${window.location.href.split('?')[0]}?a=${btoa(JSON.stringify(answersAData))}&b=${btoa(JSON.stringify(answersB))}`;
+    resultDiv.innerHTML = `
+      <p>Compatibilité érotique : <strong>${score}%</strong></p>
+      ${sexyMessage(score)}<br><br>
+      ${comparaison}
+      <br><p>🔁 Lien à envoyer à la Personne A pour qu’elle voie les résultats :</p>
+      <textarea style="width:100%;height:60px;">${backLink}</textarea>`;
+  } else if (params.has("a") && params.has("b")) {
+    const a = JSON.parse(atob(params.get("a")));
+    const b = JSON.parse(atob(params.get("b")));
+    const score = calculateCompatibility(a, b);
+    const comparaison = showComparison(a, b);
+    resultDiv.innerHTML = `
+      <p>Compatibilité érotique : <strong>${score}%</strong></p>
+      ${sexyMessage(score)}<br><br>${comparaison}`;
+  } else {
+    resultDiv.innerHTML = "<p>Erreur : lien invalide ou incomplet.</p>";
+  }
+  resultDiv.style.display = "block";
+}
+
+function calculateCompatibility(a, b) {
+  let match = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] === b[i]) match++;
+  return Math.round((match / a.length) * 100);
+}
+
+function sexyMessage(score) {
+  if (score >= 80) return "🔥 Vous êtes une bombe ensemble — pure fusion d’instinct et de désir.";
+  if (score >= 50) return "💋 Belle alchimie, vos univers pourraient bien s’allumer mutuellement.";
+  return "🖤 L’attirance existe, mais vos fantasmes ne parlent pas tout à fait la même langue.";
+}
+
+function showComparison(a, b) {
+  let html = "<h3>Comparaison des réponses</h3><table><tr><th>#</th><th>Personne A</th><th>Personne B</th></tr>";
+  for (let i = 0; i < questions.length; i++) {
+    let className = a[i] === b[i] ? "match" : "diff";
+    html += `<tr class="${className}"><td>${i+1}</td><td>${answers[i][a[i]] || "-"}</td><td>${answers[i][b[i]] || "-"}</td></tr>`;
+  }
+  html += "</table>";
+  return html;
+}
+</script>
+
+</body>
+</html>
